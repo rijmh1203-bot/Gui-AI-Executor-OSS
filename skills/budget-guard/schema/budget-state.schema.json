@@ -1,0 +1,208 @@
+﻿{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BudgetGuardState",
+  "description": "Budget Guard V1.2.9 任务状态 state.json 的 JSON Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "task_id",
+    "project_path",
+    "risk_level",
+    "provider",
+    "model",
+    "profile_name",
+    "budget_source",
+    "approval_source",
+    "approval_id",
+    "approved_at",
+    "default_profile",
+    "bootstrap_action_count",
+    "bootstrap_action_type",
+    "bootstrap_started_at",
+    "bootstrap_exempt_from_begin_end",
+    "bootstrap_reason",
+    "effective_thresholds",
+    "status",
+    "started_at",
+    "updated_at",
+    "counters",
+    "thresholds",
+    "last_block_reason"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer" },
+    "task_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+    "project_path": { "type": "string" },
+    "risk_level": { "type": "string", "enum": ["L1", "L2", "L3_STAGE", "INFRA", "L4"] },
+    "provider": { "type": ["string", "null"] },
+    "model": { "type": ["string", "null"] },
+    "profile_name": { "type": "string" },
+    "budget_source": {
+      "type": "string",
+      "enum": ["profile", "owner-approved-override"]
+    },
+    "approval_source": { "type": ["string", "null"] },
+    "approval_id": { "type": ["string", "null"] },
+    "approved_at": { "type": ["string", "null"] },
+    "default_profile": { "type": "string" },
+    "bootstrap_action_count": { "type": "integer", "minimum": 0 },
+    "bootstrap_action_type": { "type": ["string", "null"] },
+    "bootstrap_started_at": { "type": ["string", "null"] },
+    "bootstrap_exempt_from_begin_end": { "type": "boolean" },
+    "bootstrap_reason": { "type": ["string", "null"] },
+    "effective_thresholds": {
+      "type": "object",
+      "properties": {
+        "soft_tool_cycles": { "type": ["integer", "null"] },
+        "hard_tool_cycles": { "type": ["integer", "null"] },
+        "soft_minutes": { "type": ["number", "null"] },
+        "hard_minutes": { "type": ["number", "null"] },
+        "max_same_command_failures": { "type": "integer" },
+        "max_same_strategy_failures": { "type": "integer" },
+        "max_unchanged_file_reads": { "type": "integer" },
+        "soft_input_tokens": { "type": ["integer", "null"] },
+        "hard_input_tokens": { "type": ["integer", "null"] },
+        "soft_output_tokens": { "type": ["integer", "null"] },
+        "hard_output_tokens": { "type": ["integer", "null"] },
+        "soft_cost_cny": { "type": ["number", "null"] },
+        "hard_cost_cny": { "type": ["number", "null"] },
+        "soft_tool_actions": { "type": ["integer", "null"] },
+        "hard_tool_actions": { "type": ["integer", "null"] },
+        "soft_batch_subactions": { "type": ["integer", "null"] },
+        "hard_batch_subactions": { "type": ["integer", "null"] }
+      },
+      "required": [
+        "soft_tool_cycles",
+        "hard_tool_cycles",
+        "soft_minutes",
+        "hard_minutes"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "SOFT_LIMIT_REACHED",
+        "STOP_REQUIRED",
+        "BLOCKED_REPEAT_COMMAND",
+        "BLOCKED_REPEAT_STRATEGY",
+        "BLOCKED_REPEATED_READ",
+        "NEEDS_OWNER_APPROVAL",
+        "AUDIT_GAP_DETECTED",
+        "AUDIT_RECONCILED",
+        "BLOCKED_RUNTIME_TAMPERED",
+        "CLOSED"
+      ]
+    },
+    "started_at": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "counters": {
+      "type": "object",
+      "properties": {
+        "tool_cycles": { "type": "integer", "minimum": 0 },
+        "logical_cycle_count": { "type": "integer", "minimum": 0 },
+        "tool_action_count": { "type": "integer", "minimum": 0 },
+        "batch_subaction_count": { "type": "integer", "minimum": 0 },
+        "failed_action_count": { "type": "integer", "minimum": 0 },
+        "cancelled_action_count": { "type": "integer", "minimum": 0 },
+        "blocked_action_count": { "type": "integer", "minimum": 0 },
+        "input_tokens": { "type": ["integer", "null"] },
+        "output_tokens": { "type": ["integer", "null"] },
+        "cached_input_tokens": { "type": ["integer", "null"] },
+        "cost_cny": { "type": ["number", "null"] },
+        "usage_source": { "type": "string" }
+      },
+      "required": ["tool_cycles", "usage_source"]
+    },
+    "thresholds": {
+      "type": "object",
+      "properties": {
+        "soft_tool_cycles": { "type": ["integer", "null"] },
+        "hard_tool_cycles": { "type": ["integer", "null"] },
+        "soft_minutes": { "type": ["number", "null"] },
+        "hard_minutes": { "type": ["number", "null"] },
+        "max_same_command_failures": { "type": "integer" },
+        "max_same_strategy_failures": { "type": "integer" },
+        "max_unchanged_file_reads": { "type": "integer" },
+        "soft_input_tokens": { "type": ["integer", "null"] },
+        "hard_input_tokens": { "type": ["integer", "null"] },
+        "soft_output_tokens": { "type": ["integer", "null"] },
+        "hard_output_tokens": { "type": ["integer", "null"] },
+        "soft_cost_cny": { "type": ["number", "null"] },
+        "hard_cost_cny": { "type": ["number", "null"] },
+        "soft_tool_actions": { "type": ["integer", "null"] },
+        "hard_tool_actions": { "type": ["integer", "null"] },
+        "soft_batch_subactions": { "type": ["integer", "null"] },
+        "hard_batch_subactions": { "type": ["integer", "null"] }
+      },
+      "required": [
+        "soft_tool_cycles",
+        "hard_tool_cycles",
+        "soft_minutes",
+        "hard_minutes",
+        "max_same_command_failures",
+        "max_same_strategy_failures",
+        "max_unchanged_file_reads"
+      ]
+    },
+    "command_records": { "type": "array" },
+    "strategy_records": { "type": "array" },
+    "read_records": { "type": "array" },
+    "actions": { "type": "array" },
+    "batch_records": { "type": "array" },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "reconciled": { "type": "boolean" },
+        "audit_gap_detected": { "type": "boolean" },
+        "last_reconcile_at": { "type": ["string", "null"] },
+        "reconcile_id": { "type": ["string", "null"] },
+        "reconcile_source": { "type": ["string", "null"] }
+      }
+    },
+    "guard_runtime": {
+      "type": ["object", "null"],
+      "properties": {
+        "version": { "type": "string" },
+        "path": { "type": "string" },
+        "entrypoint_path": { "type": "string" },
+        "hash": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "manifest_path": { "type": "string" },
+        "manifest_hash": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "package_hash": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+      },
+      "required": ["version", "path", "entrypoint_path", "hash", "manifest_path", "manifest_hash", "package_hash"]
+    },
+    "runtime_migrations": { "type": "array" },
+    "last_block_reason": { "type": ["string", "null"] },
+    "last_checkpoint": { "type": ["object", "null"] },
+    "closed": { "type": ["object", "null"] },
+    "lineage": {
+      "type": ["object", "null"],
+      "properties": {
+        "schema_version": { "type": "integer" },
+        "relationship": { "enum": ["successor"] },
+        "successor_task_id": { "type": "string" },
+        "successor_project_path": { "type": "string" },
+        "parent_task_id": { "type": "string" },
+        "parent_status": { "type": "string" },
+        "parent_state_path": { "type": "string" },
+        "parent_state_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "parent_checkpoint": { "type": "string" },
+        "parent_checkpoint_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "continuation_reason": { "type": "string" },
+        "inherited_context": { "type": "object" },
+        "inherited_router": { "type": "object" },
+        "inherited_discovery_evidence": { "type": "array" },
+        "parent_usage_snapshot": { "type": "object" }
+      },
+      "required": ["relationship", "successor_task_id", "parent_task_id", "parent_state_sha256", "parent_checkpoint", "parent_checkpoint_sha256", "continuation_reason", "inherited_context", "inherited_router", "inherited_discovery_evidence", "parent_usage_snapshot"]
+    },
+    "budget_guard_version": { "type": "string" },
+    "current_budget_instance_id": { "type": "string" },
+    "budget_instance_sequence": { "type": "integer", "minimum": 1 },
+    "budget_instances": { "type": "array" },
+    "task_totals": { "type": ["object", "null"] },
+    "provider_model_history": { "type": "array" }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Scoped Persistent Owner Preapprovals",
+  "type": "object",
+  "required": ["schema_version", "last_updated", "preapprovals"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "last_updated": { "type": "string" },
+    "preapprovals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "enabled", "approval_source", "project_path", "publish_mirror_path", "github_repository", "repository_visibility", "git_branch", "push_mode", "codemagic_workflow", "artifact_kind", "signing_mode", "distribution_target", "target_architecture", "allowed_providers", "allowed_models", "allowed_actions", "budget", "blocked_task_tags"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "enabled": { "type": "boolean" },
+          "approval_source": { "type": "string", "const": "owner" },
+          "project_path": { "type": "string" },
+          "publish_mirror_path": { "type": "string" },
+          "github_repository": { "type": "string" },
+          "repository_visibility": { "type": "string", "const": "private" },
+          "git_branch": { "type": "string" },
+          "push_mode": { "type": "string", "const": "fast-forward" },
+          "codemagic_workflow": { "type": "string" },
+          "artifact_kind": { "type": "string" },
+          "signing_mode": { "type": "string", "const": "unsigned" },
+          "distribution_target": { "type": "string", "const": "artifact-only" },
+          "target_architecture": { "type": "string", "const": "arm64" },
+          "allowed_providers": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "allowed_models": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "allowed_actions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "budget": { "type": "object", "required": ["soft_tool_cycles", "hard_tool_cycles", "soft_minutes", "hard_minutes"] },
+          "blocked_task_tags": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

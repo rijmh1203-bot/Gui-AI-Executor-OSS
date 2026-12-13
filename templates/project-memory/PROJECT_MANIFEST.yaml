@@ -1,0 +1,10 @@
+# 项目记忆模板 · PROJECT_MANIFEST.yaml
+# 由 initialize-project.ps1 从模板复制到 <项目根目录>\.gui-executor
+project_name: ""
+tech_stack: []
+project_goal: ""
+current_stage: ""
+test_command: ""
+build_command: ""
+high_risk_areas: []
+last_updated: ""

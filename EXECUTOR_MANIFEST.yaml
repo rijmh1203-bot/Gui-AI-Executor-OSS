@@ -1,0 +1,7 @@
+executor_name: Gui-AI-Executor
+version: 0.7.0-rc.1
+schema_version: 1
+bootstrap_entry: scripts/bootstrap-entry.ps1
+skill_registry: registry/skills.yaml
+model_registry: registry/models.yaml
+project_memory: templates/project-memory

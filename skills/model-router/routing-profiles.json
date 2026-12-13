@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-08-06",
+  "capability_definitions": {
+    "tools": { "field": "supports_tools", "type": "bool" },
+    "images": { "field": "supports_images", "type": "bool" },
+    "responses-api": { "field": "supports_responses_api", "type": "bool" },
+    "coding": { "field": "coding_level", "type": "enum", "required_values": ["high"] },
+    "reasoning": { "field": "reasoning_level", "type": "enum", "required_values": ["high"] },
+    "long-task": { "field": "long_task_level", "type": "enum", "required_values": ["high"] },
+    "instruction-following": { "field": "instruction_following_level", "type": "enum", "required_values": ["high"] },
+    "low-cost": { "field": "cost_tier", "type": "enum", "required_values": ["low"] },
+    "low-latency": { "field": "latency_tier", "type": "enum", "required_values": ["low"] },
+    "context-large": { "field": "context_tier", "type": "enum", "required_values": ["large"] }
+  },
+  "risk_profiles": {
+    "L1": {
+      "policy": "prefer-low-cost",
+      "owner_approval_required": false,
+      "deepseek_auto_ok": true,
+      "gpt_preferred_for_complex": false,
+      "complex_tags": []
+    },
+    "L2": {
+      "policy": "balanced",
+      "owner_approval_required": false,
+      "deepseek_auto_ok": true,
+      "gpt_preferred_for_complex": false,
+      "complex_tags": []
+    },
+    "L3": {
+      "policy": "prefer-gpt-for-complex",
+      "owner_approval_required": false,
+      "deepseek_auto_ok": "registry-verified-only",
+      "gpt_preferred_for_complex": true,
+      "complex_tags": ["cross-module", "refactor", "data-migration", "infrastructure", "troubleshooting", "complex-architecture"]
+    },
+    "L3_STAGE": {
+      "policy": "prefer-gpt-for-complex",
+      "owner_approval_required": false,
+      "deepseek_auto_ok": "registry-verified-only",
+      "gpt_preferred_for_complex": true,
+      "complex_tags": ["cross-module", "refactor", "data-migration", "infrastructure", "troubleshooting", "complex-architecture"]
+    },
+    "INFRA": {
+      "policy": "prefer-gpt-for-complex",
+      "owner_approval_required": false,
+      "deepseek_auto_ok": "registry-verified-only",
+      "gpt_preferred_for_complex": true,
+      "complex_tags": ["cross-module", "refactor", "data-migration", "infrastructure", "troubleshooting", "complex-architecture"]
+    },
+    "L4": {
+      "policy": "owner-approval-required",
+      "owner_approval_required": true,
+      "deepseek_auto_ok": false,
+      "gpt_preferred_for_complex": true,
+      "recommended_provider": "openai",
+      "recommended_profile": "gpt-codex",
+      "complex_tags": ["payment", "production", "security", "data-migration", "credential-handling", "unreversible"]
+    }
+  },
+  "decision_rules": {
+    "unknown_is_not_support": true,
+    "hard_constraints_priority": true,
+    "owner_override_cannot_bypass": ["tools", "images", "responses-api"],
+    "no_random_selection": true,
+    "max_task_summary_chars": 2000,
+    "max_task_tags": 20,
+    "max_required_capabilities": 20,
+    "max_forbidden_models": 10
+  }
+}

@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible problem with the Windows tool
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Tool, Windows, PowerShell and Git versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and expected result
+      description: Use a small local sample and remove private paths, credentials and repository names.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and exit code
+    validations:
+      required: true

@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Memory Candidate",
+  "type": "object",
+  "required": [
+    "memory_id",
+    "type",
+    "statement",
+    "status",
+    "confidence",
+    "evidence",
+    "source_task_id",
+    "source_files",
+    "source_hashes",
+    "target_file",
+    "dedup_fingerprint",
+    "owner_approval_required",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "memory_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+    "type": { "enum": ["FACT", "DECISION", "INFERENCE", "RISK", "NEXT_STEP", "BLOCKER", "HANDOFF"] },
+    "statement": { "type": "string", "minLength": 1 },
+    "status": { "type": "string" },
+    "confidence": { "enum": ["verified", "high", "medium", "low"] },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_type", "reference", "observed_at"],
+        "properties": {
+          "source_type": {
+            "enum": ["context-plan", "record-read", "task-result", "git", "test-report", "project-memory", "owner-approval", "file-hash"]
+          },
+          "relative_path": { "type": "string" },
+          "content_hash": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" },
+          "reference": { "type": "string", "minLength": 1 },
+          "observed_at": { "type": "string" }
+        }
+      }
+    },
+    "source_task_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+    "source_files": { "type": "array", "items": { "type": "string" } },
+    "source_hashes": { "type": "array", "items": { "type": "string" } },
+    "target_file": { "type": "string", "minLength": 1 },
+    "dedup_fingerprint": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" },
+    "owner_approval_required": { "type": "boolean" },
+    "owner_approval_id": { "type": "string" },
+    "conflict_with": { "type": "array", "items": { "type": "string" } },
+    "reject_reason": { "type": "string" },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" }
+  }
+}

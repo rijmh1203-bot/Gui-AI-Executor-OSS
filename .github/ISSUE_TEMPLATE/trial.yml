@@ -1,0 +1,16 @@
+name: Trial or feature feedback
+description: Describe a Windows agent workflow you tried or want to improve
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Your workflow and agent
+      description: A synthetic or anonymized example works.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: What worked, what blocked you, or what a successful improvement would do
+    validations:
+      required: true

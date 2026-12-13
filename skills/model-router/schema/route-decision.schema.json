@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Route Decision Schema",
+  "type": "object",
+  "required": [
+    "decision", "current_model_accepted", "selected_provider", "selected_model",
+    "selected_profile", "required_switch", "recommended_shortcut",
+    "hard_requirements_met", "unmet_requirements", "risk_reasons",
+    "capability_reasons", "cost_reason", "latency_reason", "confidence",
+    "registry_version", "authorization_kind", "owner_preapproval_id",
+    "scope_fingerprint", "decision_fingerprint", "created_at"
+  ],
+  "properties": {
+    "decision": { "type": "string", "enum": ["CURRENT_MODEL_ACCEPTED", "SWITCH_RECOMMENDED", "SWITCH_REQUIRED", "OWNER_APPROVAL_REQUIRED", "NO_COMPATIBLE_MODEL", "ROUTER_BLOCKED"] },
+    "current_model_accepted": { "type": "boolean" },
+    "selected_provider": { "type": "string" },
+    "selected_model": { "type": "string" },
+    "selected_profile": { "type": "string" },
+    "required_switch": { "type": "boolean" },
+    "recommended_shortcut": { "type": "string" },
+    "hard_requirements_met": { "type": "boolean" },
+    "unmet_requirements": { "type": "array", "items": { "type": "string" } },
+    "risk_reasons": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "capability_reasons": { "type": "array", "items": { "type": "string" } },
+    "cost_reason": { "type": "string" },
+    "latency_reason": { "type": "string" },
+    "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+    "registry_version": { "type": "string" },
+    "authorization_kind": { "type": "string", "enum": ["STANDARD", "OWNER_PREAPPROVED_L4_SCOPE"] },
+    "owner_preapproval_id": { "type": "string" },
+    "scope_fingerprint": { "type": "string", "pattern": "^$|^[a-f0-9]{64}$" },
+    "decision_fingerprint": { "type": "string", "minLength": 64, "maxLength": 64 },
+    "created_at": { "type": "string" }
+  }
+}

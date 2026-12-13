@@ -1,0 +1,8 @@
+runtime/
+release-build/
+.gui-executor/
+.gui-executor-init-*/
+.env
+.env.*
+config/route-identity.toml
+*.log

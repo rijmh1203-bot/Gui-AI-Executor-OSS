@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/rijmh1203-bot/Gui-AI-Executor-OSS/security/advisories/new
+    about: Use the private reporting form and sanitize secrets from the report.

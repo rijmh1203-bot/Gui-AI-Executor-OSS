@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "gui://context-selector/schema/context-index.schema.json",
+  "title": "Context Index V1",
+  "description": "CONTEXT_INDEX.yaml 的 V1 结构（YAML 内容按此结构校验；路径必须为项目根内相对路径，禁止绝对路径与 ..）。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "modules",
+    "shared_files",
+    "exclusions",
+    "high_risk_paths"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [1]
+    },
+    "project_root": {
+      "type": "string"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/module"
+      }
+    },
+    "shared_files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/pathEntry"
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/pathEntry"
+      }
+    },
+    "high_risk_paths": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/highRiskEntry"
+      }
+    }
+  },
+  "definitions": {
+    "module": {
+      "type": "object",
+      "required": [
+        "module_id",
+        "name",
+        "description",
+        "tags",
+        "keywords",
+        "source_files",
+        "test_files",
+        "document_files",
+        "config_files",
+        "depends_on",
+        "risk_areas",
+        "last_updated"
+      ],
+      "properties": {
+        "module_id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "source_files": { "type": "array", "items": { "type": "string" } },
+        "test_files": { "type": "array", "items": { "type": "string" } },
+        "document_files": { "type": "array", "items": { "type": "string" } },
+        "config_files": { "type": "array", "items": { "type": "string" } },
+        "depends_on": { "type": "array", "items": { "type": "string" } },
+        "risk_areas": { "type": "array", "items": { "type": "string" } },
+        "last_updated": { "type": "string" }
+      }
+    },
+    "pathEntry": {
+      "type": "object",
+      "required": ["path", "purpose", "tags"],
+      "properties": {
+        "path": { "type": "string" },
+        "purpose": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "highRiskEntry": {
+      "type": "object",
+      "required": ["path", "reason", "required_risk_level"],
+      "properties": {
+        "path": { "type": "string" },
+        "reason": { "type": "string" },
+        "required_risk_level": { "type": "string", "enum": ["L1", "L2", "L3", "L4"] }
+      }
+    }
+  }
+}

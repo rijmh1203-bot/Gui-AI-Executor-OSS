@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Gui AI Executor">
+  <rect width="96" height="96" rx="22" fill="#162b34"/>
+  <rect x="17" y="22" width="62" height="52" rx="9" fill="none" stroke="#a7e6cb" stroke-width="4"/>
+  <path d="m31 39 10 9-10 9m20 0h14" fill="none" stroke="#f6fbf9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

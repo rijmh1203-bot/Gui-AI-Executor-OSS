@@ -1,0 +1,24 @@
+# 上下文索引 V1（Context Selector 数据源）
+# 规则：
+# 1. 所有路径必须是项目根内的相对路径。
+# 2. 禁止绝对路径、..、通配符；禁止逃离项目根目录。
+# 3. 不存在的文件允许标记 warning，但不会被自动创建。
+# 4. high_risk_paths 影响选择结果；exclusions 永远禁止选择。
+schema_version: 1
+project_root: "."
+modules:
+  - module_id: example
+    name: 示例模块
+    description: 示例模块说明（替换为真实模块）
+    tags: [example]
+    keywords: [示例]
+    source_files: []
+    test_files: []
+    document_files: []
+    config_files: []
+    depends_on: []
+    risk_areas: []
+    last_updated: "2026-08-06"
+shared_files: []
+exclusions: []
+high_risk_paths: []

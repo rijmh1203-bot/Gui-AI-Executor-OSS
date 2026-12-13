@@ -1,0 +1,31 @@
+schema_version: 1
+models:
+  runtime-selected:
+    provider: openai
+    profile: codex
+    enabled: true
+    verification_status: pending-runtime-verification
+    supports_tools: unknown
+    supports_images: unknown
+    supports_responses_api: unknown
+    recommended_risk_levels: [L1, L2]
+    restricted_risk_levels: [L4]
+  deepseek-runtime-selected:
+    provider: deepseek
+    profile: deepseek
+    enabled: true
+    verification_status: pending-runtime-verification
+    supports_tools: unknown
+    supports_images: unknown
+    supports_responses_api: unknown
+    recommended_risk_levels: [L1, L2]
+    restricted_risk_levels: [L4]
+profiles:
+  codex:
+    provider: openai
+    default_model_id: runtime-selected
+    suitable_risk_levels: [L1, L2]
+  deepseek:
+    provider: deepseek
+    default_model_id: deepseek-runtime-selected
+    suitable_risk_levels: [L1, L2]

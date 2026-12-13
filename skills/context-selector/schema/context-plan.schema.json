@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "gui://context-selector/schema/context-plan.schema.json",
+  "title": "Context Plan V1",
+  "description": "context-plan.json 的 V1 结构。V1 只生成计划，不自动读取选中文件正文；content_hash 在 RecordRead 后填充。",
+  "type": "object",
+  "required": [
+    "task_id",
+    "project_root",
+    "profile",
+    "risk_level",
+    "selected_layers",
+    "selected_files",
+    "rejected_files",
+    "warnings",
+    "high_risk_matches",
+    "total_file_count",
+    "estimated_total_bytes",
+    "rationale",
+    "missing_information",
+    "requires_expansion",
+    "created_at"
+  ],
+  "properties": {
+    "task_id": { "type": "string" },
+    "project_root": { "type": "string" },
+    "profile": { "type": "string", "enum": ["MINIMAL", "STANDARD", "EXTENDED", "HIGH_RISK"] },
+    "risk_level": { "type": "string", "enum": ["L1", "L2", "L3", "L4"] },
+    "selected_layers": { "type": "array", "items": { "type": "string" } },
+    "selected_files": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/fileEntry" }
+    },
+    "rejected_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["relative_path", "reason"],
+        "properties": {
+          "relative_path": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "high_risk_matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["relative_path", "required_risk_level", "selected", "reason"],
+        "properties": {
+          "relative_path": { "type": "string" },
+          "required_risk_level": { "type": "string" },
+          "selected": { "type": "boolean" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "total_file_count": { "type": "integer" },
+    "estimated_total_bytes": { "type": "integer" },
+    "rationale": { "type": "array", "items": { "type": "string" } },
+    "missing_information": { "type": "array", "items": { "type": "string" } },
+    "requires_expansion": { "type": "boolean" },
+    "status": { "type": "string" },
+    "requires_owner_review": { "type": "boolean" },
+    "system_info": { "type": "object" },
+    "created_at": { "type": "string" }
+  },
+  "definitions": {
+    "fileEntry": {
+      "type": "object",
+      "required": [
+        "relative_path",
+        "absolute_path",
+        "category",
+        "module_id",
+        "selection_reason",
+        "size_bytes",
+        "content_hash",
+        "risk_flag",
+        "read_mode"
+      ],
+      "properties": {
+        "relative_path": { "type": "string" },
+        "absolute_path": { "type": "string" },
+        "category": { "type": "string" },
+        "module_id": { "type": ["string", "null"] },
+        "selection_reason": { "type": "string" },
+        "size_bytes": { "type": "integer" },
+        "content_hash": { "type": ["string", "null"] },
+        "risk_flag": { "type": "boolean" },
+        "read_mode": { "type": "string", "enum": ["full", "targeted", "metadata-only"] },
+        "selection_rank": { "type": "integer" }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+schema_version: 1
+skills:
+  - skill_id: bootstrap-lite
+    dependencies: []
+    execution_kind: record
+    requires_project_memory: false
+  - skill_id: budget-guard
+    dependencies: [bootstrap-lite]
+    execution_kind: powershell
+    execution_entrypoint: skills/budget-guard/scripts/budget-guard.ps1
+    execution_arguments: [Action, TaskId, RiskLevel, ProjectPath, ExecutorRoot]
+    requires_project_memory: false
+  - skill_id: context-selector
+    dependencies: [bootstrap-lite, budget-guard]
+    execution_kind: powershell
+    execution_entrypoint: skills/context-selector/scripts/context-selector.ps1
+    execution_arguments: [Action, TaskId, ProjectPath, RiskLevel, ExplicitPaths, BudgetTaskId, ExecutorRoot]
+    requires_project_memory: true
+  - skill_id: memory-compressor
+    dependencies: [context-selector, budget-guard]
+    execution_kind: powershell
+    execution_entrypoint: skills/memory-compressor/scripts/memory-compressor.ps1
+    execution_arguments: [Action, TaskId, ProjectPath, RiskLevel, BudgetTaskId, ContextTaskId, ExecutorRoot]
+    requires_project_memory: true
+  - skill_id: model-router
+    dependencies: [bootstrap-lite, budget-guard, context-selector]
+    execution_kind: powershell
+    execution_entrypoint: skills/model-router/scripts/model-router.ps1
+    execution_arguments: [Action, TaskId, ProjectPath, RiskLevel, CurrentProvider, CurrentModel, ContextPlanPath, BudgetTaskId, ContextTaskId, ExecutorRoot]
+    requires_project_memory: true
+  - skill_id: safety-risk-gate
+    dependencies: []
+    execution_kind: record
+  - skill_id: lightweight-budget
+    dependencies: [safety-risk-gate]
+    execution_kind: record
+  - skill_id: explicit-target-context
+    dependencies: [safety-risk-gate]
+    execution_kind: record
+  - skill_id: targeted-context
+    dependencies: [safety-risk-gate]
+    execution_kind: record
+  - skill_id: runtime-validation
+    dependencies: [safety-risk-gate]
+    execution_kind: record
+  - skill_id: developer
+    dependencies: [safety-risk-gate]
+    execution_kind: record
+  - skill_id: focused-tests
+    dependencies: [developer]
+    execution_kind: record
+  - skill_id: minimal-evidence-record
+    dependencies: [focused-tests]
+    execution_kind: record
+  - skill_id: qa
+    dependencies: [developer]
+    execution_kind: record
+  - skill_id: stage-acceptance
+    dependencies: [qa]
+    execution_kind: record
+  - skill_id: checkpoint
+    dependencies: [qa]
+    execution_kind: record
+  - skill_id: project-planning
+    dependencies: [context-selector, model-router]
+    execution_kind: record
+    requires_project_memory: true
+  - skill_id: product-acceptance
+    dependencies: [qa]
+    execution_kind: record
+  - skill_id: handoff
+    dependencies: [memory-compressor]
+    execution_kind: record
+  - skill_id: specialist-roles
+    dependencies: []
+    execution_kind: record
+  - skill_id: owner-approval
+    dependencies: [safety-risk-gate]
+    execution_kind: record
+    owner_action_required: true
+  - skill_id: strict-governance
+    dependencies: [owner-approval, budget-guard, context-selector, model-router]
+    execution_kind: record
+    owner_action_required: true
+  - skill_id: project-memory
+    dependencies: []
+    execution_kind: record
+    requires_project_memory: true

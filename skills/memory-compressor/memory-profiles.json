@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "COMPACT": {
+      "max_candidates": 30,
+      "max_promoted_items": 12,
+      "max_statement_chars": 500,
+      "max_total_added_lines": 80,
+      "requires_owner_approval": false
+    },
+    "STANDARD": {
+      "max_candidates": 80,
+      "max_promoted_items": 30,
+      "max_statement_chars": 800,
+      "max_total_added_lines": 200,
+      "requires_owner_approval": false
+    },
+    "EXTENDED": {
+      "max_candidates": 150,
+      "max_promoted_items": 60,
+      "max_statement_chars": 1200,
+      "max_total_added_lines": 400,
+      "requires_owner_approval": true
+    }
+  },
+  "risk_default_mapping": {
+    "L1": "COMPACT",
+    "L2": "STANDARD",
+    "L3": "STANDARD",
+    "L3_STAGE": "STANDARD",
+    "INFRA": "STANDARD",
+    "L4": "EXTENDED"
+  },
+  "allowed_types": [
+    "FACT",
+    "DECISION",
+    "INFERENCE",
+    "RISK",
+    "NEXT_STEP",
+    "BLOCKER",
+    "HANDOFF"
+  ],
+  "confidence_levels": [
+    "verified",
+    "high",
+    "medium",
+    "low"
+  ],
+  "evidence_source_types": [
+    "context-plan",
+    "record-read",
+    "task-result",
+    "git",
+    "test-report",
+    "project-memory",
+    "owner-approval",
+    "file-hash"
+  ],
+  "target_mapping": {
+    "FACT": [
+      "CURRENT_STATE.md",
+      "RESULT.md"
+    ],
+    "DECISION": [
+      "DECISIONS.md"
+    ],
+    "INFERENCE": [
+      "CURRENT_STATE.md"
+    ],
+    "RISK": [
+      "RISKS.md"
+    ],
+    "NEXT_STEP": [
+      "NEXT_STEPS.md"
+    ],
+    "BLOCKER": [
+      "CURRENT_STATE.md",
+      "HANDOFF.md"
+    ],
+    "HANDOFF": [
+      "HANDOFF.md"
+    ]
+  },
+  "managed_start_marker": "<!-- GUI-EXECUTOR:MANAGED-START -->",
+  "managed_end_marker": "<!-- GUI-EXECUTOR:MANAGED-END -->"
+}

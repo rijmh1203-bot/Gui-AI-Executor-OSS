@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Promotion Plan",
+  "type": "object",
+  "required": [
+    "task_id",
+    "profile",
+    "planned_updates",
+    "skipped_items",
+    "conflicts",
+    "approval_required",
+    "files_to_modify",
+    "backup_required",
+    "estimated_added_lines",
+    "plan_hash",
+    "created_at"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+    "profile": { "enum": ["COMPACT", "STANDARD", "EXTENDED"] },
+    "planned_updates": { "type": "array" },
+    "skipped_items": { "type": "array" },
+    "conflicts": { "type": "array" },
+    "approval_required": { "type": "array" },
+    "files_to_modify": { "type": "array" },
+    "backup_required": { "type": "boolean" },
+    "estimated_added_lines": { "type": "integer" },
+    "plan_hash": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" },
+    "created_at": { "type": "string" }
+  }
+}

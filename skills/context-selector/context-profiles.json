@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-08-06",
+  "profiles": {
+    "MINIMAL": {
+      "max_files": 8,
+      "max_total_bytes": 200000,
+      "default_layers": [
+        "LAYER-0",
+        "LAYER-1"
+      ],
+      "requires_owner_or_strong_model_review": false
+    },
+    "STANDARD": {
+      "max_files": 20,
+      "max_total_bytes": 800000,
+      "default_layers": [
+        "LAYER-0",
+        "LAYER-1",
+        "LAYER-2"
+      ],
+      "requires_owner_or_strong_model_review": false
+    },
+    "EXTENDED": {
+      "max_files": 40,
+      "max_total_bytes": 2000000,
+      "default_layers": [
+        "LAYER-0",
+        "LAYER-1",
+        "LAYER-2",
+        "LAYER-3"
+      ],
+      "requires_owner_or_strong_model_review": false
+    },
+    "HIGH_RISK": {
+      "max_files": 60,
+      "max_total_bytes": 3000000,
+      "default_layers": [
+        "LAYER-0",
+        "LAYER-1",
+        "LAYER-2",
+        "LAYER-3"
+      ],
+      "requires_owner_or_strong_model_review": true
+    }
+  },
+  "risk_default_mapping": {
+    "L1": "MINIMAL",
+    "L2": "STANDARD",
+    "L3": "EXTENDED",
+    "L3_STAGE": "EXTENDED",
+    "INFRA": "EXTENDED",
+    "L4": "HIGH_RISK"
+  }
+}

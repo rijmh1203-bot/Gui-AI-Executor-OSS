@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Model Registry Schema",
+  "type": "object",
+  "required": ["schema_version", "models"],
+  "properties": {
+    "schema_version": { "type": "integer" },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["provider", "profile", "enabled", "verification_status"],
+        "properties": {
+          "provider": { "type": "string" },
+          "profile": { "type": "string" },
+          "enabled": { "type": "boolean" },
+          "verification_status": { "type": "string", "enum": ["verified", "pending-runtime-verification", "unknown"] },
+          "verified_at": { "type": ["string", "null"] },
+          "supports_tools": { "enum": [true, false, "unknown"] },
+          "supports_images": { "enum": [true, false, "unknown"] },
+          "supports_responses_api": { "enum": [true, false, "unknown"] },
+          "coding_level": { "enum": ["high", "medium", "low", "unknown"] },
+          "reasoning_level": { "enum": ["high", "medium", "low", "unknown"] },
+          "long_task_level": { "enum": ["high", "medium", "low", "unknown"] },
+          "instruction_following_level": { "enum": ["high", "medium", "low", "unknown"] },
+          "context_tier": { "enum": ["large", "medium", "small", "unknown"] },
+          "cost_tier": { "enum": ["low", "medium", "high", "unknown"] },
+          "latency_tier": { "enum": ["low", "medium", "high", "unknown"] },
+          "recommended_risk_levels": { "type": "array", "items": { "type": "string" } },
+          "restricted_risk_levels": { "type": "array", "items": { "type": "string" } },
+          "supported_task_tags": { "type": "array", "items": { "type": "string" } },
+          "prohibited_task_tags": { "type": "array", "items": { "type": "string" } },
+          "known_limitations": { "type": "array", "items": { "type": "string" } },
+          "desktop_shortcut": { "type": "string" },
+          "fallback_profile": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "provider": { "type": "string" },
+          "default_model_id": { "type": "string" },
+          "desktop_shortcut": { "type": "string" },
+          "suitable_risk_levels": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

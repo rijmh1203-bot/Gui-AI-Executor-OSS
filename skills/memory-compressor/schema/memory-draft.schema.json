@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Memory Draft",
+  "type": "object",
+  "required": [
+    "task_id",
+    "project_path",
+    "risk_level",
+    "memory_profile",
+    "budget_task_id",
+    "context_task_id",
+    "draft_items",
+    "candidate_count",
+    "accepted_count",
+    "rejected_count",
+    "conflict_count",
+    "approval_required_count",
+    "created_at"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+    "project_path": { "type": "string" },
+    "risk_level": { "type": "string" },
+    "memory_profile": { "enum": ["COMPACT", "STANDARD", "EXTENDED"] },
+    "budget_task_id": { "type": "string" },
+    "context_task_id": { "type": "string" },
+    "draft_items": { "type": "array" },
+    "candidate_count": { "type": "integer" },
+    "accepted_count": { "type": "integer" },
+    "rejected_count": { "type": "integer" },
+    "conflict_count": { "type": "integer" },
+    "approval_required_count": { "type": "integer" },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" }
+  }
+}

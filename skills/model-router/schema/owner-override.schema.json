@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Owner Override Schema",
+  "type": "object",
+  "required": ["task_id", "approval_source", "approval_id", "requested_provider", "requested_model", "reason", "created_at"],
+  "properties": {
+    "task_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+    "approval_source": { "type": "string", "enum": ["owner"] },
+    "approval_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+    "requested_provider": { "type": "string" },
+    "requested_model": { "type": "string" },
+    "reason": { "type": "string" },
+    "created_at": { "type": "string" }
+  }
+}
